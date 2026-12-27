@@ -1,145 +1,115 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#10182a">
-<title>NEXORA OS</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#0b1120;color:#f1f5f9;font-family:Arial,sans-serif}
-header{padding:22px;background:#111c30;border-bottom:1px solid #293b59}
-.brand{font-size:27px;font-weight:800;letter-spacing:3px}
-.sub,.muted{color:#91a5c5;font-size:13px}
-main{padding:18px;max-width:850px;margin:auto}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.card{background:#142139;border:1px solid #293b59;border-radius:13px;padding:16px;margin-bottom:13px}
-.metric{font-size:27px;font-weight:bold;margin-top:10px}
-button{background:#5278ee;color:white;border:0;padding:12px 15px;border-radius:9px;font-weight:bold;cursor:pointer}
-nav{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
-nav button{background:#263751}
-nav button.active{background:#5278ee}
-input{width:100%;padding:13px;border-radius:9px;border:1px solid #344766;background:#0d1729;color:white;margin:10px 0}
-.agent{display:flex;justify-content:space-between;gap:10px;align-items:center}
-.status{color:#70e0a1;font-size:12px}
-.task{padding:12px 0;border-bottom:1px solid #293b59}
-footer{text-align:center;color:#7185a5;padding:25px;font-size:12px}
-@media(max-width:380px){.grid{grid-template-columns:1fr}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="description" content="NEXORA — AI-powered business operations workspace">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./src/styles.css">
+  <title>NEXORA OS</title>
 </head>
 <body>
-<header>
-<div class="brand">NEXORA</div>
-<div class="sub">INTELLIGENCE · AUTOMATION · CONTROL</div>
-</header>
-<main>
-<h2>Command Centre</h2>
-<p class="muted">Your business intelligence workspace.</p>
-<nav>
-<button class="active" onclick="showTab('dashboard',this)">Dashboard</button>
-<button onclick="showTab('agents',this)">AI Workforce</button>
-<button onclick="showTab('tasks',this)">Tasks</button>
-</nav>
-<section id="dashboard">
-<div class="grid">
-<div class="card"><div class="muted">AI Agents</div><div class="metric">07</div></div>
-<div class="card"><div class="muted">Active Tasks</div><div class="metric" id="taskCount">03</div></div>
-<div class="card"><div class="muted">Customers</div><div class="metric">00</div></div>
-<div class="card"><div class="muted">Revenue</div><div class="metric">$0</div></div>
-</div>
-<div class="card">
-<h3>System Status</h3>
-<p class="status">● Prototype running</p>
-<p class="muted">Real AI connections are not yet enabled.</p>
-</div>
-<div class="card">
-<h3>Recent Activity</h3>
-<p class="muted" id="activity">NEXORA workspace initialized.</p>
-</div>
-</section>
-<section id="agents" hidden>
-<h2>AI Workforce</h2>
-<div id="agentList"></div>
-</section>
-<section id="tasks" hidden>
-<h2>Task Management</h2>
-<input id="newTask" placeholder="Enter a business task">
-<button onclick="addTask()">Create Task</button>
-<div id="taskList"></div>
-</section>
-<div class="card" style="margin-top:20px">
-<h3>Command Assistant</h3>
-<p class="muted">Try a demonstration command.</p>
-<input id="command" placeholder="Show my business status">
-<button onclick="runDemo()">Execute Demo</button>
-<p id="response" class="muted"></p>
-</div>
-</main>
-<footer>NEXORA OS · EARLY DEVELOPMENT PROTOTYPE</footer>
-<script>
-const agents=[
-"Management Agent","Sales Agent","Customer Support Agent",
-"Finance Agent","Operations Agent","Marketing Agent","Security Agent"
-];
-agents.forEach(name=>{
-const item=document.createElement("div");
-item.className="card agent";
-const label=document.createElement("strong");
-label.textContent=name;
-const status=document.createElement("span");
-status.className="status";
-status.textContent="Demo";
-item.append(label,status);
-document.getElementById("agentList").append(item);
-});
-let tasks=["Set up company workspace","Design customer onboarding","Plan first AI workflow"];
-function renderTasks(){
-const list=document.getElementById("taskList");
-list.replaceChildren();
-tasks.forEach((task,index)=>{
-const item=document.createElement("div");
-item.className="task";
-const label=document.createElement("span");
-label.textContent=task+" ";
-const done=document.createElement("button");
-done.textContent="Complete";
-done.onclick=()=>{tasks.splice(index,1);renderTasks();};
-item.append(label,done);
-list.append(item);
-});
-document.getElementById("taskCount").textContent=String(tasks.length).padStart(2,"0");
-}
-function addTask(){
-const field=document.getElementById("newTask");
-const value=field.value.trim();
-if(!value)return;
-tasks.push(value);
-field.value="";
-renderTasks();
-document.getElementById("activity").textContent="New task created: "+value;
-}
-function showTab(id,button){
-["dashboard","agents","tasks"].forEach(tab=>{
-document.getElementById(tab).hidden=tab!==id;
-});
-document.querySelectorAll("nav button").forEach(btn=>btn.classList.remove("active"));
-button.classList.add("active");
-}
-function runDemo(){
-const command=document.getElementById("command").value.trim().toLowerCase();
-const output=document.getElementById("response");
-if(!command){output.textContent="Please enter a command.";return;}
-if(command.includes("status")){
-output.textContent="NEXORA is running. Seven demo agents are registered and "+tasks.length+" tasks remain.";
-}else if(command.includes("task")){
-output.textContent="There are "+tasks.length+" outstanding demonstration tasks.";
-}else{
-output.textContent="Demo mode: Command received. Real AI will be connected later.";
-}
-document.getElementById("activity").textContent="Demo command executed.";
-}
-renderTasks();
-</script>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="./"><span class="brand-mark">N</span><span>NEXORA</span></a>
+      <div class="workspace-switch">
+        <small>WORKSPACE</small>
+        <select id="workspaceSelect" aria-label="Choose workspace"><option>Loading workspaces…</option></select>
+      </div>
+      <nav class="nav">
+        <button class="nav-item active" data-view="overview">◫ <span>Overview</span></button>
+        <button class="nav-item" data-view="tasks">✓ <span>Tasks</span></button>
+        <button class="nav-item" data-view="agents">✧ <span>AI Workforce</span></button>
+        <button class="nav-item" data-view="customers">♙ <span>Customers</span></button>
+        <button class="nav-item" data-view="finance">＄ <span>Finance</span></button>
+        <button class="nav-item" data-view="reports">▥ <span>Reports</span></button>
+        <button class="nav-item" data-view="settings">⚙ <span>Settings</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <span class="status-dot"></span><span id="connectionLabel">Demo mode</span>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <div class="eyebrow">BUSINESS OPERATING SYSTEM</div>
+          <h1 id="pageTitle">Overview</h1>
+        </div>
+        <div class="top-actions">
+          <span id="userLabel" class="user-label">Guest workspace</span>
+          <button id="authButton" class="button button-quiet">Sign in</button>
+        </div>
+      </header>
+
+      <section id="authPanel" class="panel auth-panel hidden">
+        <div class="panel-heading"><div><div class="eyebrow">ACCOUNT</div><h2>Sign in or create an account</h2></div></div>
+        <div class="auth-grid">
+          <label>Email<input id="emailInput" type="email" autocomplete="email" placeholder="you@company.com"></label>
+          <label>Password<input id="passwordInput" type="password" autocomplete="current-password" placeholder="At least 8 characters"></label>
+        </div>
+        <div class="button-row">
+          <button id="signInButton" class="button">Sign in</button>
+          <button id="signUpButton" class="button button-outline">Create account</button>
+          <button id="signOutButton" class="button button-quiet hidden">Sign out</button>
+        </div>
+        <p id="authMessage" class="helper">Configure Supabase in <code>src/config.js</code> to enable accounts. Demo mode works without it.</p>
+      </section>
+
+      <section id="workspacePanel" class="panel hidden">
+        <div class="panel-heading"><div><div class="eyebrow">FIRST-TIME SETUP</div><h2>Create a workspace</h2></div></div>
+        <p class="muted">Choose a personal workspace or a shared organization workspace. You will be its owner.</p>
+        <div class="auth-grid">
+          <label>Workspace name<input id="workspaceName" maxlength="80" placeholder="e.g. Acme Services"></label>
+          <label>Workspace type<select id="workspaceType"><option value="personal">Personal</option><option value="organization">Organization / team</option></select></label>
+        </div>
+        <button id="createWorkspaceButton" class="button">Create workspace</button>
+        <p id="workspaceMessage" class="helper"></p>
+      </section>
+
+      <section id="overviewView" class="view">
+        <div class="welcome-row">
+          <div><h2>Your command centre</h2><p class="muted">A clear view of work, teams and business activity.</p></div>
+          <span class="pill"><span class="status-dot"></span> <span id="modeLabel">Local demo</span></span>
+        </div>
+        <div class="metric-grid">
+          <article class="metric-card"><span>Open tasks</span><strong id="openTaskMetric">3</strong><small>Across this workspace</small></article>
+          <article class="metric-card"><span>Completed tasks</span><strong id="doneTaskMetric">0</strong><small>Tracked activity</small></article>
+          <article class="metric-card"><span>AI agents</span><strong>7</strong><small>Planned agent roles</small></article>
+          <article class="metric-card"><span>Customers</span><strong>—</strong><small>Customer module not enabled</small></article>
+        </div>
+        <div class="content-grid">
+          <article class="panel"><div class="panel-heading"><div><div class="eyebrow">WORK QUEUE</div><h2>Recent tasks</h2></div><button class="text-button" data-goto="tasks">View all →</button></div><div id="recentTasks" class="task-list"></div></article>
+          <article class="panel"><div class="panel-heading"><div><div class="eyebrow">CONTROL ROOM</div><h2>System status</h2></div></div><div class="status-list"><div><span>Frontend</span><b class="good">Online</b></div><div><span>Database</span><b id="dbStatus">Demo only</b></div><div><span>AI engine</span><b class="warning">Not connected</b></div><div><span>Automations</span><b class="warning">Not enabled</b></div></div><p class="helper">AI actions and external integrations remain disabled until secure backend setup is complete.</p></article>
+        </div>
+      </section>
+
+      <section id="tasksView" class="view hidden">
+        <div class="panel">
+          <div class="panel-heading"><div><div class="eyebrow">WORK MANAGEMENT</div><h2>Tasks</h2></div></div>
+          <form id="taskForm" class="task-form"><input id="taskTitle" maxlength="160" required placeholder="Add a task for this workspace"><button class="button" type="submit">Add task</button></form>
+          <div id="allTasks" class="task-list"></div>
+        </div>
+      </section>
+
+      <section id="agentsView" class="view hidden">
+        <div class="panel"><div class="panel-heading"><div><div class="eyebrow">SPECIALIZED ASSISTANCE</div><h2>AI Workforce</h2></div><span class="pill">Blueprint</span></div>
+          <div class="agent-grid" id="agentGrid"></div>
+          <p class="helper">These are planned roles, not active autonomous agents. Real execution will be introduced with scoped tools, audit trails, rate limits and human approvals.</p>
+        </div>
+      </section>
+
+      <section id="customersView" class="view hidden"><div class="panel"><div class="eyebrow">CRM</div><h2>Customer management</h2><p class="muted">This module is reserved for the next release. No customer records are collected in this starter.</p></div></section>
+      <section id="financeView" class="view hidden"><div class="panel"><div class="eyebrow">FINANCE</div><h2>Financial operations</h2><p class="muted">Invoices, expenses and payment integrations will be added after access controls and approval workflows are tested.</p></div></section>
+      <section id="reportsView" class="view hidden"><div class="panel"><div class="eyebrow">ANALYTICS</div><h2>Reports</h2><p class="muted">Reporting will be based on verified workspace data. No financial figures are invented in this starter.</p></div></section>
+      <section id="settingsView" class="view hidden"><div class="panel"><div class="eyebrow">PREFERENCES</div><h2>Settings</h2><p class="muted">Account and workspace settings will expand in later releases.</p><p class="helper">Never share your passwords or secret API keys in chat or in this public repository.</p></div></section>
+
+      <footer>NEXORA OS · Secure-by-design starter · Not yet production certified</footer>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="./src/app.js"></script>
 </body>
 </html>

@@ -1,0 +1,9 @@
+name = "nexora-api"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+
+[vars]
+# Set this to the origin only, e.g. https://yourname.github.io
+ALLOWED_ORIGIN = "https://YOUR_GITHUB_USERNAME.github.io"
+# Set to https://YOUR_PROJECT_REF.supabase.co/auth/v1
+SUPABASE_JWT_ISSUER = "https://YOUR_PROJECT_REF.supabase.co/auth/v1"
