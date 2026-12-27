@@ -185,3 +185,19 @@ if (supabase) {
   $("signInButton").disabled = true;
   $("signUpButton").disabled = true;
 }
+
+// Owner page, and no login form after sign-in
+document.head.insertAdjacentHTML("beforeend", "<style>body.signed-in #authPanel,body.signed-in #authButton{display:none}</style>");
+document.querySelector(".nav").insertAdjacentHTML("beforeend", '<button class="nav-item hidden" id="ownerNav">★ <span>Owner</span></button>');
+document.querySelector("footer").insertAdjacentHTML("beforebegin", '<section id="ownerView" class="view hidden"><div class="panel"><h2>Owner page</h2><p class="muted">Signed in as <b id="ownerEmail"></b></p><button class="button" id="ownerSignOut">Sign out</button></div></section>');
+$("ownerNav").addEventListener("click", () => { setView("owner"); $("pageTitle").textContent = "Owner"; });
+$("ownerSignOut").addEventListener("click", () => $("signOutButton").click());
+supabase?.auth.onAuthStateChange((_event, session) => {
+  const account = session?.user;
+  const isOwner = account?.app_metadata?.role === "owner";
+  document.body.classList.toggle("signed-in", !!account);
+  $("ownerNav").classList.toggle("hidden", !isOwner);
+  $("ownerEmail").textContent = account?.email || "";
+  if (account) $("passwordInput").value = "";
+  if (!isOwner && !$("ownerView").classList.contains("hidden")) setView("overview");
+});
