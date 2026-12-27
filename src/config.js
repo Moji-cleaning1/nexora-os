@@ -1,7 +1,7 @@
 // Public browser configuration only. These values are not secrets.
 // Replace placeholders after creating your Supabase project.
 export const CONFIG = {
-  SUPABASE_URL: "YOUR_SUPABASE_URL",
+  SUPABASE_URL:   SUPABASE_URL: "https://aorviqhuuplpjqllmcwg.supabase.co",
   SUPABASE_ANON_KEY: "sb_publishable_-rm1CsxV0IAWoik02hA0sQ_74A-T5Rq
 ",
   API_BASE_URL: "YOUR_CLOUDFLARE_WORKER_URL"
